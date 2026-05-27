@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Account — Vertex</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #0f0f0f;
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        padding: 40px 20px 80px;
+        line-height: 1.7;
+      }
+      .container {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #7f77dd;
+        text-decoration: none;
+        font-size: 14px;
+        margin-bottom: 40px;
+      }
+      .back:hover {
+        opacity: 0.8;
+      }
+      .app-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #1a1a1a;
+        border: 0.5px solid #2a2a2a;
+        border-radius: 10px;
+        padding: 10px 16px;
+        margin-bottom: 32px;
+      }
+      .app-icon {
+        width: 36px;
+        height: 36px;
+        background: #7f77dd;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .app-name {
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .app-doc {
+        font-size: 12px;
+        color: #888;
+        margin-top: 1px;
+      }
+      h1 {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .meta {
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 48px;
+      }
+      h2 {
+        font-size: 17px;
+        font-weight: 600;
+        color: #ffffff;
+        margin: 40px 0 12px;
+        padding-bottom: 8px;
+        border-bottom: 0.5px solid #2a2a2a;
+      }
+      p {
+        font-size: 15px;
+        color: #cccccc;
+        margin-bottom: 14px;
+      }
+      ul {
+        padding-left: 20px;
+        margin-bottom: 14px;
+      }
+      li {
+        font-size: 15px;
+        color: #cccccc;
+        margin-bottom: 8px;
+      }
+      a {
+        color: #7f77dd;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .warning-box {
+        background: #1a0e0e;
+        border: 0.5px solid #4a1e1e;
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 20px 0;
+      }
+      .warning-box p {
+        margin: 0;
+        color: #e07070;
+      }
+      .warning-box strong {
+        color: #ff6b6b;
+      }
+      .info-box {
+        background: #1a1a1a;
+        border: 0.5px solid #2a2a2a;
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 20px 0;
+      }
+      .info-box p {
+        margin: 0;
+      }
+      .step-list {
+        list-style: none;
+        padding-left: 0;
+        counter-reset: steps;
+      }
+      .step-list li {
+        counter-increment: steps;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 0.5px solid #1e1e1e;
+        color: #cccccc;
+      }
+      .step-list li:last-child {
+        border-bottom: none;
+      }
+      .step-num {
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+        background: #7f77dd22;
+        border: 0.5px solid #7f77dd55;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: #7f77dd;
+        margin-top: 1px;
+      }
+      .step-text {
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .step-text strong {
+        color: #ffffff;
+        display: block;
+        margin-bottom: 2px;
+      }
+      .delete-badge {
+        display: inline-block;
+        background: #2a0e0e;
+        border: 0.5px solid #4a1e1e;
+        border-radius: 6px;
+        padding: 2px 10px;
+        font-family: "SF Mono", "Fira Mono", monospace;
+        font-size: 13px;
+        color: #ff6b6b;
+        font-weight: 600;
+        letter-spacing: 2px;
+      }
+      .request-card {
+        background: #1a1a1a;
+        border: 0.5px solid #2a2a2a;
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .request-card-info {
+        font-size: 14px;
+        color: #888;
+        line-height: 1.5;
+      }
+      .request-card-info strong {
+        display: block;
+        color: #cccccc;
+        font-size: 15px;
+        margin-bottom: 2px;
+      }
+      .email-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #7f77dd;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: opacity 0.15s;
+      }
+      .email-btn:hover {
+        opacity: 0.85;
+        text-decoration: none;
+      }
+      .data-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 16px 0;
+      }
+      .data-item {
+        background: #1a1a1a;
+        border: 0.5px solid #2a2a2a;
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 14px;
+        color: #cccccc;
+      }
+      .data-item span {
+        display: block;
+        font-size: 11px;
+        color: #555;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
+      .tag-red {
+        display: inline-block;
+        background: #ff6b6b22;
+        color: #ff6b6b;
+        font-size: 11px;
+        font-weight: 500;
+        padding: 2px 8px;
+        border-radius: 20px;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+      .tag-yellow {
+        display: inline-block;
+        background: #f5c54222;
+        color: #f5c542;
+        font-size: 11px;
+        font-weight: 500;
+        padding: 2px 8px;
+        border-radius: 20px;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+      .footer {
+        margin-top: 64px;
+        padding-top: 24px;
+        border-top: 0.5px solid #2a2a2a;
+        font-size: 13px;
+        color: #555;
+      }
+      @media (max-width: 480px) {
+        .data-grid {
+          grid-template-columns: 1fr;
+        }
+        .request-card {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="index.html" class="back">← Back</a>
+
+      <div class="app-badge">
+        <div class="app-icon">V</div>
+        <div>
+          <div class="app-name">Vertex</div>
+          <div class="app-doc">Delete Account</div>
+        </div>
+      </div>
+
+      <h1>Delete Your Account</h1>
+      <p class="meta">Permanent and irreversible — please read carefully</p>
+
+      <div class="warning-box">
+        <p>
+          <strong>Warning:</strong> Deleting your account permanently removes
+          all your data from Vertex. This action cannot be undone and there is
+          no way to recover your data after deletion.
+        </p>
+      </div>
+
+      <h2>What Gets Deleted</h2>
+      <p>
+        When you delete your account, the following data is permanently erased
+        from our servers:
+      </p>
+      <div class="data-grid">
+        <div class="data-item">
+          <span>Account</span>Email address &amp; profile
+        </div>
+        <div class="data-item"><span>Tasks</span>All tasks &amp; projects</div>
+        <div class="data-item">
+          <span>Recordings</span>All voice transcripts
+        </div>
+        <div class="data-item">
+          <span>Settings</span>Preferences &amp; config
+        </div>
+        <div class="data-item">
+          <span>Usage</span>Usage history &amp; limits
+        </div>
+        <div class="data-item">
+          <span>Subscription</span>Pro status &amp; billing
+        </div>
+      </div>
+
+      <div class="info-box">
+        <p>
+          Anonymous usage data linked to your device ID is also deleted. If you
+          have a Vertex Pro subscription, cancelling your subscription
+          separately via Google Play is recommended before deleting your
+          account.
+        </p>
+      </div>
+
+      <h2>How to Delete In-App</h2>
+      <p>
+        You can delete your account directly from the Vertex app. Follow these
+        steps:
+      </p>
+      <ul class="step-list">
+        <li>
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <strong>Open Settings</strong>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <strong>Scroll to the bottom</strong>
+            Scroll all the way down to the bottom of the Settings page until you
+            see the <em>Danger Zone</em> section.
+          </div>
+        </li>
+        <li>
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <strong>Tap "Delete Account"</strong>
+            Tap the red <em>Delete Account</em> button. A confirmation dialog
+            will appear.
+          </div>
+        </li>
+        <li>
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <strong
+              >Type <span class="delete-badge">DELETE permanently</span> to
+              confirm</strong
+            >
+            In the confirmation dialog, type the word <em>DELETE</em> in all
+            capitals exactly as shown, then tap the confirm button to proceed.
+          </div>
+        </li>
+        <li>
+          <div class="step-num">5</div>
+          <div class="step-text">
+            <strong>Account deleted</strong>
+            Your account and all associated data will be permanently deleted
+            immediately. You will be signed out of the app.
+          </div>
+        </li>
+      </ul>
+
+      <h2>
+        Request Deletion by Email <span class="tag-yellow">Alternative</span>
+      </h2>
+      <p>
+        If you are unable to access the app or prefer to request deletion via
+        email, you can contact us directly. We will process your request within
+        <strong style="color: #fff">7 business days</strong>.
+      </p>
+      <p>
+        Please send your request from the email address associated with your
+        Vertex account and include your account email in the message body so we
+        can locate and delete your data.
+      </p>
+
+      <div class="request-card">
+        <div class="request-card-info">
+          <strong>Email deletion request</strong>
+          Send from your registered email address
+        </div>
+        <a
+          href="mailto:atikmahbub100@gmail.com?subject=Account%20Deletion%20Request%20%E2%80%94%20Vertex&body=Hi%2C%0A%0AI%20would%20like%20to%20permanently%20delete%20my%20Vertex%20account%20and%20all%20associated%20data.%0A%0AAccount%20email%3A%20%5Byour%20email%20here%5D%0A%0APlease%20confirm%20once%20the%20deletion%20is%20complete.%0A%0AThank%20you."
+          class="email-btn"
+        >
+          ✉ Send Request
+        </a>
+      </div>
+
+      <h2>
+        Data Retention After Deletion <span class="tag-red">Important</span>
+      </h2>
+      <p>
+        Once you confirm deletion, your data is queued for immediate permanent
+        removal. In practice:
+      </p>
+      <ul>
+        <li>
+          Your account is deactivated
+          <strong style="color: #fff">immediately</strong> — you can no longer
+          sign in
+        </li>
+        <li>
+          All personal data is deleted from our primary database within
+          <strong style="color: #fff">24 hours</strong>
+        </li>
+        <li>
+          Automated database backups that contain your data are rotated and
+          purged within <strong style="color: #fff">30 days</strong>
+        </li>
+        <li>
+          Data processed by OpenAI (transcription &amp; task extraction) is
+          governed by
+          <a href="https://openai.com/policies/privacy-policy" target="_blank"
+            >OpenAI's Privacy Policy</a
+          >
+        </li>
+      </ul>
+
+      <h2>Need Help?</h2>
+      <p>
+        If you have any questions about account deletion or want to understand
+        what data we hold before deleting, contact us at
+        <a href="mailto:atikmahbub100@gmail.com">atikmahbub100@gmail.com</a>.
+      </p>
+
+      <div class="footer">
+        &copy; 2026 AetherLabs &nbsp;·&nbsp;
+        <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </body>
+</html>
